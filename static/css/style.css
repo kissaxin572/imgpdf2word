@@ -1,0 +1,350 @@
+/* ================================================================
+   imgpdf2word — 样式表
+   ================================================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #333;
+}
+
+.container {
+    width: 100%;
+    max-width: 640px;
+}
+
+/* --- Header --- */
+.header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #7f8c8d;
+}
+
+/* --- Upload Zone --- */
+.upload-section {
+    margin-bottom: 24px;
+}
+
+.drop-zone {
+    background: #fff;
+    border: 2px dashed #bdc3c7;
+    border-radius: 16px;
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: #4a90d9;
+    background: #eef5fc;
+}
+
+.drop-zone.drag-over {
+    border-style: solid;
+    box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.15);
+}
+
+.upload-icon {
+    margin-bottom: 16px;
+    opacity: 0.8;
+}
+
+.drop-text {
+    font-size: 17px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.browse-link {
+    color: #4a90d9;
+    font-weight: 600;
+}
+
+.drop-hint {
+    font-size: 13px;
+    color: #999;
+}
+
+/* --- File Card --- */
+.file-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.file-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.file-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.file-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-size {
+    font-size: 13px;
+    color: #999;
+    margin-top: 2px;
+}
+
+.btn-remove {
+    background: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.btn-remove:hover {
+    background: #fee;
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+/* --- Convert Button --- */
+.btn-convert {
+    background: linear-gradient(135deg, #4a90d9, #357abd);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex-shrink: 0;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-convert:hover:not(:disabled) {
+    background: linear-gradient(135deg, #357abd, #2868a0);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 144, 217, 0.4);
+}
+
+.btn-convert:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- Spinner --- */
+.btn-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Status Area --- */
+.status-area {
+    margin-bottom: 24px;
+}
+
+.status-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.progress-bar-container {
+    height: 6px;
+    background: #eef2f7;
+    border-radius: 3px;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4a90d9, #6cb8ff);
+    border-radius: 3px;
+    width: 0%;
+    animation: progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes progress-indeterminate {
+    0% { width: 10%; }
+    50% { width: 90%; }
+    100% { width: 10%; }
+}
+
+.status-message {
+    font-size: 15px;
+    color: #555;
+    text-align: center;
+}
+
+/* --- Result Card --- */
+.result-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-left: 4px solid #27ae60;
+}
+
+.result-card.error {
+    border-left-color: #e74c3c;
+}
+
+.result-icon {
+    font-size: 40px;
+    flex-shrink: 0;
+}
+
+.result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-info h3 {
+    font-size: 17px;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.result-info p {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.btn-download:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
+}
+
+/* --- Dependencies Status --- */
+.dep-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    font-size: 13px;
+    color: #999;
+}
+
+.dep-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f39c12;
+    flex-shrink: 0;
+}
+
+.dep-dot.ok { background: #27ae60; }
+.dep-dot.error { background: #e74c3c; }
+
+.btn-refresh {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+    transition: all 0.2s;
+}
+
+.btn-refresh:hover {
+    background: #f0f0f0;
+    border-color: #bbb;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    .header h1 { font-size: 22px; }
+    .file-card { flex-direction: column; align-items: stretch; }
+    .btn-convert { width: 100%; }
+    .result-card { flex-direction: column; text-align: center; }
+    .btn-download { width: 100%; justify-content: center; }
+}

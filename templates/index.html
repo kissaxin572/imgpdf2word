@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imgpdf2word - 图片/PDF 转 Word</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>📄 → 📝 imgpdf2word</h1>
+            <p class="subtitle">图片 / PDF 转 Word 文档 — 保留原文件内容格式</p>
+        </header>
+
+        <!-- 上传区域 -->
+        <div class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4a90d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="drop-text">拖拽文件到此处，或 <span class="browse-link">点击浏览</span></p>
+                    <p class="drop-hint">支持 PDF、PNG、JPG、BMP、TIFF — 最大 100MB</p>
+                </div>
+                <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.bmp,.tiff,.tif,.gif,.webp" hidden>
+            </div>
+        </div>
+
+        <!-- 文件信息卡片 -->
+        <div class="file-card" id="fileCard" style="display: none;">
+            <div class="file-info">
+                <span class="file-icon" id="fileIcon"></span>
+                <div class="file-details">
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                </div>
+                <button class="btn-remove" id="btnRemove" title="移除文件">✕</button>
+            </div>
+            <button class="btn-convert" id="btnConvert">
+                <span class="btn-text">开始转换</span>
+                <span class="btn-spinner" style="display:none;"></span>
+            </button>
+        </div>
+
+        <!-- 状态提示 -->
+        <div class="status-area" id="statusArea" style="display: none;">
+            <div class="status-card" id="statusCard">
+                <div class="progress-bar-container" id="progressContainer" style="display:none;">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="status-message" id="statusMessage"></div>
+            </div>
+        </div>
+
+        <!-- 结果卡片 -->
+        <div class="result-card" id="resultCard" style="display: none;">
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-info">
+                <h3 id="resultTitle"></h3>
+                <p id="resultDetail"></p>
+            </div>
+            <a class="btn-download" id="btnDownload" href="#" download>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                下载 Word 文档
+            </a>
+        </div>
+
+        <!-- 依赖状态提示 -->
+        <div class="dep-status" id="depStatus">
+            <span class="dep-dot" id="depDot"></span>
+            <span id="depText">正在检查依赖...</span>
+            <button class="btn-refresh" id="btnRefresh" title="刷新">↻</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

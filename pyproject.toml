@@ -1,0 +1,27 @@
+[project]
+name = "imgpdf2word"
+version = "1.0.0"
+description = "图片/PDF 转 Word 工具 — 支持文字型 PDF 格式转换、扫描件 OCR 识别"
+authors = [{name = "imgpdf2word"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=2.3",
+    "python-docx>=0.8.11",
+    "pdf2docx>=0.5.8",
+    "PyMuPDF>=1.23.0",
+    "Pillow>=10.0.0",
+    "pytesseract>=0.3.10",
+]
+
+[project.scripts]
+imgpdf2word = "app:main"
+imgpdf2word-cli = "cli:main"
+
+[project.urls]
+Homepage = "http://127.0.0.1:5000"
+
+[tool.pyinstaller]
+# PyInstaller configuration
+spec = "imgpdf2word.spec"

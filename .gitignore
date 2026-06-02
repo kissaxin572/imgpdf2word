@@ -1,0 +1,53 @@
+# ===================================================================
+# imgpdf2word .gitignore
+# ===================================================================
+
+# --- Build artifacts ---
+build/
+dist/
+dist_setup/
+build_setup/
+Output/
+__pycache__/
+*.pyc
+*.pyo
+*.spec.bak
+
+# --- PyInstaller ---
+*.manifest
+*.exe
+*.dll
+*.pyd
+*.so
+
+# --- Virtual environment ---
+venv/
+env/
+.venv/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Runtime data ---
+uploads/*
+outputs/*
+!uploads/.gitkeep
+!outputs/.gitkeep
+
+# --- Environment ---
+.env
+.env.local
+
+# --- Large binary assets (not tracked in git) ---
+tesseract/
+offline_packages/*.whl
+offline_packages/get-pip.py

@@ -1,0 +1,20 @@
+# imgpdf2word 依赖清单
+# 安装: pip install -r requirements.txt
+
+# Web 框架
+Flask>=2.3,<4.0
+
+# Word 文档生成
+python-docx>=0.8.11,<2.0
+
+# 文字型 PDF 直接转 DOCX（保留格式）
+pdf2docx>=0.5.8,<1.0
+
+# PDF 解析、类型检测 与 页面渲染（扫描件 OCR）
+PyMuPDF>=1.23.0,<2.0
+
+# 图片处理与预处理
+Pillow>=10.0.0,<12.0
+
+# OCR 引擎 Python 接口
+pytesseract>=0.3.10,<1.0
